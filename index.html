@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>SafeSteps — Women Safety App</title>
+    <meta name="description" content="SafeSteps: Safe zones, live location sharing to guardians." />
+    <style>
+      :root {
+        /* Color tokens - exactly 5 colors */
+        --color-primary: #0ea5a1; /* teal */
+        --color-accent: #ef4444;  /* red for alerts */
+        --color-bg: #ffffff;      /* neutral */
+        --color-fg: #0f172a;      /* neutral text */
+        --color-muted: #64748b;   /* neutral secondary text */
+        --color-border: #e5e7eb;  /* neutral border */
+        --radius: 0.625rem;
+      }
+      /* Typography - max 2 font families */
+      html {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--color-fg);
+        background: var(--color-bg);
+        line-height: 1.55;
+      }
+      body { margin: 0; }
+      .container { max-width: 960px; margin: 0 auto; padding: 1rem; }
+      header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 1rem; border-bottom: 1px solid var(--color-border);
+      }
+      .brand { font-weight: 700; letter-spacing: 0.2px; }
+      .muted { color: var(--color-muted); }
+      h1, h2 { margin: 0.25rem 0 0.75rem; line-height: 1.25; }
+      .grid { display: grid; gap: 1rem; }
+      @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+      .card {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        background: var(--color-bg);
+      }
+      label { display: block; font-size: 0.9rem; margin-bottom: 0.25rem; }
+      input, select {
+        width: 100%;
+        border: 1px solid var(--color-border);
+        border-radius: calc(var(--radius) - 2px);
+        padding: 0.6rem 0.7rem;
+        font-size: 1rem;
+        background: #fff;
+        color: var(--color-fg);
+      }
+      .row { display: grid; gap: 0.75rem; }
+      @media (min-width: 640px){ .row-3 { grid-template-columns: 1fr 1fr 1fr; } }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        gap: 0.5rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        padding: 0.65rem 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: var(--color-primary);
+        color: #fff;
+      }
+      .btn.secondary { background: #fff; color: var(--color-fg); border-color: var(--color-border); }
+      .btn.danger { background: var(--color-accent); }
+      .badge {
+        display: inline-block; font-size: 0.75rem; padding: 0.25rem 0.5rem;
+        border-radius: 999px; border: 1px solid var(--color-border);
+      }
+      .badge.ok { border-color: #10b981; color: #065f46; background: #ecfdf5; }
+      .badge.alert { border-color: var(--color-accent); color: #7f1d1d; background: #fef2f2; }
+      .list { list-style: none; padding: 0; margin: 0; }
+      .list li {
+        display: grid; gap: 0.5rem;
+        border-top: 1px solid var(--color-border);
+        padding: 0.75rem 0;
+      }
+      .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.85rem; }
+      .helper { font-size: 0.85rem; color: var(--color-muted); }
+      .footer { padding: 1rem; text-align: center; color: var(--color-muted); font-size: 0.9rem; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div>
+        <div class="brand">SafeSteps</div>
+        <div class="muted">Women safety app — safe zones by guardians and live location sharing</div>
+      </div>
+      <div><span class="badge">v1 prototype</span></div>
+    </header>
+
+    <main class="container">
+      <section class="grid grid-2">
+        <div class="card" aria-labelledby="safezones-title">
+          <h2 id="safezones-title">Safe Zones</h2>
+          <p class="helper">Add a safe zone by address. We’ll geocode it and use the radius for boundary checks.</p>
+
+          <form id="zone-form" class="row" aria-describedby="zone-form-help">
+            <div class="row row-3">
+              <div>
+                <label for="street">Street</label>
+                <input id="street" name="street" placeholder="e.g., 123 MG Road" autocomplete="address-line1" required />
+              </div>
+              <div>
+                <label for="city">City</label>
+                <input id="city" name="city" placeholder="e.g., Bengaluru" autocomplete="address-level2" required />
+              </div>
+              <div>
+                <label for="pincode">Pincode</label>
+                <input id="pincode" name="pincode" placeholder="e.g., 560001" inputmode="numeric" pattern="\\d{4,10}" required />
+              </div>
+            </div>
+
+            <div class="row row-3">
+              <div>
+                <label for="country">Country</label>
+                <input id="country" name="country" placeholder="e.g., India" autocomplete="country-name" />
+              </div>
+              <div>
+                <label for="radius">Radius (meters)</label>
+                <select id="radius" name="radius">
+                  <option value="100">100</option>
+                  <option value="250">250</option>
+                  <option value="500" selected>500</option>
+                  <option value="1000">1000</option>
+                </select>
+              </div>
+              <div>
+                <label for="label">Label (optional)</label>
+                <input id="label" name="label" placeholder="e.g., Home, Office" />
+              </div>
+            </div>
+
+            <div class="helper" id="zone-form-help">We use OpenStreetMap Nominatim for geocoding in this static demo.</div>
+            <div>
+              <button type="submit" class="btn">Add Safe Zone</button>
+            </div>
+          </form>
+
+          <ul id="zones-list" class="list" aria-live="polite" aria-relevant="additions removals"></ul>
+        </div>
+
+        <div class="card" aria-labelledby="live-title">
+          <h2 id="live-title">Live Location & Status</h2>
+          <p class="helper">Enable sharing to send your live location to your guardian periodically.</p>
+
+          <div class="row row-3" role="group" aria-label="Guardian details">
+            <div>
+              <label for="guardianName">Guardian Name</label>
+              <input id="guardianName" placeholder="e.g., Mom" />
+            </div>
+            <div>
+              <label for="guardianEmail">Guardian Email</label>
+              <input id="guardianEmail" placeholder="name@example.com" inputmode="email" />
+            </div>
+            <div>
+              <label for="guardianPhone">Guardian Phone</label>
+              <input id="guardianPhone" placeholder="+91..." inputmode="tel" />
+            </div>
+          </div>
+
+          <div class="row" style="margin-top: 0.5rem;">
+            <div>
+              <button id="shareBtn" class="btn">Share live location</button>
+              <button id="stopBtn" class="btn secondary" type="button">Stop sharing</button>
+            </div>
+            <div>
+              <span id="statusBadge" class="badge">Status: Unknown</span>
+            </div>
+            <div class="helper">Nearest zone: <span id="nearestInfo">—</span></div>
+            <div class="helper">Current position: <span id="positionInfo">—</span></div>
+            <div class="helper">Map: <a id="mapLink" href="#" target="_blank" rel="noopener">Open in OpenStreetMap</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Built with care. In an emergency, use your device’s native SOS first.
+    </footer>
+
+    <script>
+      // Configuration: set your backend alerts endpoint to enable real notifications
+      // Example (Next.js): '/api/alerts' or full URL to your server
+      const BACKEND_ALERTS_URL = ''; // e.g., '/api/alerts' or 'https://your-backend.example.com/api/alerts'
+      const SHARE_INTERVAL_MS = 30_000; // throttle live updates
+      const ALERT_COOLDOWN_MS = 5 * 60_000; // 5 minutes per zone event
+
+      // Local storage keys
+      const ZONES_KEY = 'safesteps:zones';
+      const GUARDIAN_KEY = 'safesteps:guardian';
+      const SHARE_KEY = 'safesteps:share';
+
+      // State
+      let watchId = null;
+      let lastShareAt = 0;
+      const lastAlerts = new Map(); // key: zoneId-event, value: timestamp
+
+      // Helpers
+      const $ = (id) => document.getElementById(id);
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      function haversine(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+      }
+      function nearestZone(pos, zones) {
+        if (!pos || !zones.length) return null;
+        let best = null;
+        for (const z of zones) {
+          const d = haversine(pos.lat, pos.lon, z.lat, z.lon);
+          if (!best || d < best.distance) best = { zone: z, distance: d };
+        }
+        return best;
+      }
+      function inZone(pos, zone) {
+        if (!pos || !zone) return false;
+        return haversine(pos.lat, pos.lon, zone.lat, zone.lon) <= zone.radius;
+      }
+      function loadZones() {
+        try { return JSON.parse(localStorage.getItem(ZONES_KEY) || '[]'); } catch { return []; }
+      }
+      function saveZones(zones) {
+        localStorage.setItem(ZONES_KEY, JSON.stringify(zones));
+      }
+      function loadGuardian() {
+        try { return JSON.parse(localStorage.getItem(GUARDIAN_KEY) || '{}'); } catch { return {}; }
+      }
+      function saveGuardian(g) {
+        localStorage.setItem(GUARDIAN_KEY, JSON.stringify(g));
+      }
+      function setBadge(ok) {
+        const badge = $('statusBadge');
+        if (ok === true) {
+          badge.textContent = 'Status: Inside Safe Zone';
+          badge.className = 'badge ok';
+        } else if (ok === false) {
+          badge.textContent = 'Status: Outside Safe Zone';
+          badge.className = 'badge alert';
+        } else {
+          badge.textContent = 'Status: Unknown';
+          badge.className = 'badge';
+        }
+      }
+      function zoneId(z) {
+        return `${z.lat.toFixed(6)},${z.lon.toFixed(6)}:${z.radius}`;
+      }
+
+      // Geocoding via Nominatim (client-side for this demo)
+      async function geocodeAddress({ street, city, pincode, country }) {
+        const q = [street, city, pincode, country].filter(Boolean).join(', ');
+        const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`;
+        const res = await fetch(url, {
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('Geocoding failed');
+        const data = await res.json();
+        if (!data?.length) throw new Error('No results for address');
+        const { lat, lon, display_name } = data[0];
+        return { lat: parseFloat(lat), lon: parseFloat(lon), displayName: display_name };
+      }
+
+      // Render zones list
+      function renderZones() {
+        const zones = loadZones();
+        const list = $('zones-list');
+        list.innerHTML = '';
+        zones.forEach((z, idx) => {
+          const li = document.createElement('li');
+          const title = document.createElement('div');
+          title.innerHTML = `<strong>${z.label || z.address?.display || 'Saved zone'}</strong>`;
+          const meta = document.createElement('div');
+          meta.className = 'helper';
+          meta.textContent = `${z.address?.display || ''} • Center: ${z.lat.toFixed(5)}, ${z.lon.toFixed(5)} • Radius: ${z.radius}m`;
+          const actions = document.createElement('div');
+          const del = document.createElement('button');
+          del.className = 'btn secondary';
+          del.type = 'button';
+          del.textContent = 'Remove';
+          del.addEventListener('click', () => {
+            const next = zones.slice();
+            next.splice(idx, 1);
+            saveZones(next);
+            renderZones();
+          });
+          actions.appendChild(del);
+          li.appendChild(title);
+          li.appendChild(meta);
+          li.appendChild(actions);
+          list.appendChild(li);
+        });
+      }
+
+      // Submit new zone
+      $('zone-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const street = $('street').value.trim();
+        const city = $('city').value.trim();
+        const pincode = $('pincode').value.trim();
+        const country = $('country').value.trim();
+        const radius = parseInt($('radius').value, 10) || 500;
+        const label = $('label').value.trim();
+
+        try {
+          const { lat, lon, displayName } = await geocodeAddress({ street, city, pincode, country });
+          const zones = loadZones();
+          zones.push({
+            lat, lon, radius,
+            label,
+            address: { street, city, pincode, country, display: displayName }
+          });
+          saveZones(zones);
+          renderZones();
+          e.target.reset();
+          alert('Safe zone added successfully.');
+        } catch (err) {
+          alert('Failed to add zone: ' + (err?.message || 'Unknown error'));
+        }
+      });
+
+      // Guardian fields
+      const guardian = loadGuardian();
+      $('guardianName').value = guardian.name || '';
+      $('guardianEmail').value = guardian.email || '';
+      $('guardianPhone').value = guardian.phone || '';
+      function persistGuardian() {
+        saveGuardian({
+          name: $('guardianName').value.trim(),
+          email: $('guardianEmail').value.trim(),
+          phone: $('guardianPhone').value.trim(),
+        });
+      }
+      $('guardianName').addEventListener('change', persistGuardian);
+      $('guardianEmail').addEventListener('change', persistGuardian);
+      $('guardianPhone').addEventListener('change', persistGuardian);
+
+      // Share live location
+      function setShareActive(active) {
+        localStorage.setItem(SHARE_KEY, active ? '1' : '0');
+        $('shareBtn').disabled = !!active;
+        $('stopBtn').disabled = !active;
+      }
+
+      async function postAlert(kind, position, extra = {}) {
+        if (!BACKEND_ALERTS_URL) {
+          console.log('[SafeSteps] Alerts disabled. Set BACKEND_ALERTS_URL to enable.');
+          return { ok: true, simulated: true };
+        }
+        const guardian = loadGuardian();
+        const payload = {
+          type: kind, // 'live-location' | 'zone-enter' | 'zone-exit'
+          position,
+          guardian,
+          ...extra,
+        };
+        try {
+          const res = await fetch(BACKEND_ALERTS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          return { ok: res.ok };
+        } catch (e) {
+          console.warn('[SafeSteps] Alert post failed:', e);
+          return { ok: false, error: e?.message };
+        }
+      }
+
+      function handlePosition(pos) {
+        const coords = { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: pos.coords.accuracy ?? null };
+        $('positionInfo').textContent = `${coords.lat.toFixed(5)}, ${coords.lon.toFixed(5)} (±${Math.round(coords.accuracy || 0)}m)`;
+        $('mapLink').href = `https://www.openstreetmap.org/?mlat=${coords.lat}&mlon=${coords.lon}#map=16/${coords.lat}/${coords.lon}`;
+
+        const zones = loadZones();
+        const near = nearestZone(coords, zones);
+        $('nearestInfo').textContent = near ? `${near.zone.label || near.zone.address?.display || 'Zone'} — ${Math.round(near.distance)}m away` : '—';
+
+        const insideAny = zones.some(z => inZone(coords, z));
+        setBadge(insideAny);
+
+        // Enter/Exit detection + cooldown
+        zones.forEach(async (z) => {
+          const inside = inZone(coords, z);
+          const keyEnter = `${zoneId(z)}:enter`;
+          const keyExit = `${zoneId(z)}:exit`;
+          const prevEnter = lastAlerts.get(keyEnter) || 0;
+          const prevExit = lastAlerts.get(keyExit) || 0;
+
+          // Enter event
+          if (inside && Date.now() - prevEnter > ALERT_COOLDOWN_MS) {
+            lastAlerts.set(keyEnter, Date.now());
+            await postAlert('zone-enter', coords, { zone: z });
+          }
+          // Exit event
+          if (!inside && Date.now() - prevExit > ALERT_COOLDOWN_MS) {
+            lastAlerts.set(keyExit, Date.now());
+            await postAlert('zone-exit', coords, { zone: z });
+          }
+        });
+
+        // Throttled live sharing
+        const sharing = localStorage.getItem(SHARE_KEY) === '1';
+        if (sharing && Date.now() - lastShareAt >= SHARE_INTERVAL_MS) {
+          lastShareAt = Date.now();
+          postAlert('live-location', coords);
+        }
+      }
+
+      function startSharing() {
+        if (!navigator.geolocation) {
+          alert('Geolocation not supported on this device.');
+          return;
+        }
+        if (watchId != null) return;
+        setShareActive(true);
+        watchId = navigator.geolocation.watchPosition(
+          (pos) => handlePosition(pos),
+          (err) => {
+            console.warn('[SafeSteps] Geolocation error:', err);
+            alert('Unable to get location. Check permissions.');
+          },
+          { enableHighAccuracy: true, maximumAge: 10_000, timeout: 20_000 }
+        );
+      }
+      function stopSharing() {
+        if (watchId != null) {
+          navigator.geolocation.clearWatch(watchId);
+          watchId = null;
+        }
+        setShareActive(false);
+      }
+
+      $('shareBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        persistGuardian();
+        startSharing();
+      });
+      $('stopBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        stopSharing();
+      });
+
+      // Restore previous sharing state (if any)
+      if (localStorage.getItem(SHARE_KEY) === '1') {
+        startSharing();
+      } else {
+        setShareActive(false);
+      }
+
+      // Initial render
+      renderZones();
+    </script>
+  </body>
+</html>

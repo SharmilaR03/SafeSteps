@@ -1,0 +1,150 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Enhanced detailed logo with more elements -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f766e;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#134e4a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ecfeff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#cffafe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a7f3d0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="locationGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ecfeff;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#ecfeff;stop-opacity:0" />
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Outer glow effect -->
+  <circle cx="128" cy="128" r="120" fill="url(#glowGradient)" opacity="0.3"/>
+  
+  <!-- Main background circle -->
+  <circle cx="128" cy="128" r="110" fill="url(#bgGradient)" filter="url(#shadow)"/>
+  
+  <!-- Inner decorative circles -->
+  <circle cx="128" cy="128" r="105" fill="none" stroke="#ecfeff" stroke-width="1" opacity="0.2"/>
+  <circle cx="128" cy="128" r="100" fill="none" stroke="#ecfeff" stroke-width="0.5" opacity="0.1"/>
+  
+  <!-- Main shield shape (enhanced) -->
+  <path d="M128 40 L100 55 L100 85 C100 105 115 125 128 135 C141 125 156 105 156 85 L156 55 Z" 
+        fill="url(#shieldGradient)" 
+        stroke="#0f766e" 
+        stroke-width="3"
+        filter="url(#glow)"/>
+  
+  <!-- Shield inner details -->
+  <path d="M128 50 L108 62 L108 85 C108 100 118 115 128 122 C138 115 148 100 148 85 L148 62 Z" 
+        fill="none" 
+        stroke="#0f766e" 
+        stroke-width="2" 
+        opacity="0.4"/>
+  
+  <!-- Shield highlight -->
+  <path d="M128 45 L105 60 L105 80 C105 95 115 110 128 118 C141 110 151 95 151 80 L151 60 Z" 
+        fill="none" 
+        stroke="#ecfeff" 
+        stroke-width="1" 
+        opacity="0.6"/>
+  
+  <!-- Enhanced checkmark -->
+  <path d="M115 95 L125 105 L141 89" 
+        stroke="#0f766e" 
+        stroke-width="4" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        fill="none"
+        filter="url(#glow)"/>
+  
+  <!-- Safety checkmark highlight -->
+  <path d="M115 95 L125 105 L141 89" 
+        stroke="#ecfeff" 
+        stroke-width="2" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        fill="none" 
+        opacity="0.8"/>
+  
+  <!-- Main location pin (enhanced) -->
+  <circle cx="128" cy="180" r="12" fill="url(#locationGradient)" filter="url(#shadow)"/>
+  <circle cx="128" cy="180" r="8" fill="#ffffff"/>
+  <circle cx="128" cy="180" r="4" fill="url(#locationGradient)"/>
+  
+  <!-- Location pin inner detail -->
+  <circle cx="128" cy="180" r="2" fill="#ffffff" opacity="0.8"/>
+  
+  <!-- Enhanced location waves -->
+  <circle cx="128" cy="180" r="20" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.4"/>
+  <circle cx="128" cy="180" r="28" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="128" cy="180" r="36" fill="none" stroke="#ef4444" stroke-width="1" opacity="0.2"/>
+  <circle cx="128" cy="180" r="44" fill="none" stroke="#ef4444" stroke-width="0.5" opacity="0.1"/>
+  
+  <!-- Safety steps indicators (enhanced) -->
+  <circle cx="60" cy="100" r="3" fill="#ecfeff" opacity="0.9"/>
+  <circle cx="68" cy="110" r="3" fill="#ecfeff" opacity="0.9"/>
+  <circle cx="76" cy="120" r="3" fill="#ecfeff" opacity="0.9"/>
+  <circle cx="84" cy="130" r="3" fill="#ecfeff" opacity="0.9"/>
+  
+  <circle cx="196" cy="100" r="3" fill="#ecfeff" opacity="0.9"/>
+  <circle cx="188" cy="110" r="3" fill="#ecfeff" opacity="0.9"/>
+  <circle cx="180" cy="120" r="3" fill="#ecfeff" opacity="0.9"/>
+  <circle cx="172" cy="130" r="3" fill="#ecfeff" opacity="0.9"/>
+  
+  <!-- Connection lines with gradient -->
+  <defs>
+    <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ecfeff;stop-opacity:0.6" />
+      <stop offset="50%" style="stop-color:#cffafe;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#ecfeff;stop-opacity:0.2" />
+    </linearGradient>
+  </defs>
+  
+  <path d="M100 85 Q114 105 128 180" 
+        stroke="url(#lineGradient)" 
+        stroke-width="2" 
+        fill="none"/>
+  <path d="M156 85 Q142 105 128 180" 
+        stroke="url(#lineGradient)" 
+        stroke-width="2" 
+        fill="none"/>
+  
+  <!-- Additional safety elements -->
+  <!-- Small shield icons around the main shield -->
+  <path d="M60 60 L55 65 L55 75 C55 80 58 85 60 87 C62 85 65 80 65 75 L65 65 Z" 
+        fill="#ecfeff" 
+        opacity="0.6" 
+        stroke="#0f766e" 
+        stroke-width="1"/>
+  
+  <path d="M196 60 L191 65 L191 75 C191 80 194 85 196 87 C198 85 201 80 201 75 L201 65 Z" 
+        fill="#ecfeff" 
+        opacity="0.6" 
+        stroke="#0f766e" 
+        stroke-width="1"/>
+  
+  <!-- Small checkmarks in mini shields -->
+  <path d="M58 70 L60 72 L62 70" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M194 70 L196 72 L198 70" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  
+  <!-- Corner decorative elements -->
+  <circle cx="40" cy="40" r="2" fill="#ecfeff" opacity="0.5"/>
+  <circle cx="216" cy="40" r="2" fill="#ecfeff" opacity="0.5"/>
+  <circle cx="40" cy="216" r="2" fill="#ecfeff" opacity="0.5"/>
+  <circle cx="216" cy="216" r="2" fill="#ecfeff" opacity="0.5"/>
+</svg>
+
